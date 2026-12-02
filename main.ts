@@ -11,9 +11,13 @@ const fragments: string[] = [
 ];
 
 const pitchLine = fragments.join(" ");
+const MAX_CHARS = 140;
 
-if (pitchLine.length < 1 || pitchLine.length > 140) {
+if (pitchLine.length < 1 || pitchLine.length > MAX_CHARS) {
   throw new Error(`bad pitch length: ${pitchLine.length}`);
+}
+if (pitchLine.includes("\n")) {
+  throw new Error("pitch must be a single line");
 }
 
 fs.mkdirSync("/output", { recursive: true });
